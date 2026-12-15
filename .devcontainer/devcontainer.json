@@ -1,0 +1,33 @@
+{
+  "name": "MyAFK Android",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 8,
+    "memory": "16gb",
+    "storage": "64gb"
+  },
+  "forwardPorts": [6080, 5901, 61208, 7681],
+  "portsAttributes": {
+    "6080": {
+      "label": "Android - noVNC",
+      "visibility": "private",
+      "onAutoForward": "openBrowser"
+    },
+    "5901": {
+      "label": "Android - VNC",
+      "visibility": "private"
+    },
+    "61208": {
+      "label": "MyAFK - System Monitor",
+      "visibility": "private"
+    },
+    "7681": {
+      "label": "MyAFK - Web Terminal",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteUser": "vscode"
+}
